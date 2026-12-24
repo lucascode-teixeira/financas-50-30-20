@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanças 50-30-20</title>
+<meta name="description" content="Painel de gastos pelo modelo 50/30/20, com teto diário que acumula sobra e dívida.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Finanças 50-30-20</h1>
+    <div class="month-nav">
+      <button type="button" id="prevMonth" aria-label="Mês anterior">‹</button>
+      <strong id="monthLabel"></strong>
+      <button type="button" id="nextMonth" aria-label="Próximo mês">›</button>
+    </div>
+  </header>
+
+  <section class="card" id="incomeCard">
+    <label for="income">Renda líquida do mês (R$)</label>
+    <div class="row">
+      <input id="income" inputmode="decimal" placeholder="Ex.: 2.100,00" autocomplete="off">
+      <button type="button" id="saveIncome">Salvar renda</button>
+    </div>
+    <p class="hint">A renda é dividida em 50% Necessidades, 30% Desejos e 20% Poupança.</p>
+    <p class="msg" id="incomeMsg" role="status"></p>
+  </section>
+
+  <section class="card highlight" id="todayCard">
+    <span>Ainda pode gastar hoje (50% + 30%)</span>
+    <strong id="todayTotal">—</strong>
+    <small id="todayNote"></small>
+  </section>
+
+  <section id="categories"></section>
+
+  <section class="card">
+    <h2>Registrar gasto</h2>
+    <form id="entryForm" novalidate>
+      <label>Valor (R$)
+        <input id="amount" inputmode="decimal" placeholder="Ex.: 35,90" autocomplete="off">
+      </label>
+      <label>Descrição
+        <input id="description" placeholder="Ex.: mercado" autocomplete="off">
+      </label>
+      <label>Categoria
+        <select id="category">
+          <option value="necessidades">Necessidades (50%)</option>
+          <option value="desejos">Desejos (30%)</option>
+          <option value="poupanca">Poupança (20%)</option>
+        </select>
+      </label>
+      <label>Data
+        <input id="date" type="date">
+      </label>
+      <button type="submit" id="submitEntry">Registrar gasto</button>
+      <p class="msg" id="formMsg" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Lançamentos do mês</h2>
+    <ul id="history"></ul>
+    <p class="hint" id="historyEmpty">Nenhum lançamento neste mês ainda.</p>
+  </section>
+
+  <footer>
+    <p>Seus dados ficam só neste navegador (localStorage). Nada é enviado para servidor nenhum.</p>
+  </footer>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
